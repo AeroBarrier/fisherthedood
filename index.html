@@ -1,0 +1,972 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fisher The Dood — Main Character Energy Since Day One</title>
+    <meta name="description" content="Fisher the Goldendoodle. Kelowna's most unhinged dood. Lake swimmer. Sock thief. Living his best Okanagan life.">
+
+    <!-- Open Graph -->
+    <meta property="og:title" content="Fisher The Dood">
+    <meta property="og:description" content="Main character energy since day one. A Goldendoodle living his best life in Kelowna, BC.">
+    <meta property="og:image" content="./photos/fisher-04.jpg">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://fisherthedood.com">
+
+    <!-- Favicon -->
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🐾</text></svg>">
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://api.fontshare.com" crossorigin>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://api.fontshare.com/v2/css?f[]=clash-display@400,500,600,700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,wght@0,400;0,500;0,700;1,400;1,500&display=swap" rel="stylesheet">
+
+    <style>
+        /* ========== RESET & BASE ========== */
+        *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+        :root {
+            --gold: #D4A853;
+            --cream: #FFF8ED;
+            --charcoal: #1A1A1A;
+            --coral: #E8725A;
+            --deep: #111111;
+            --warm-gray: #2A2A2A;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            -webkit-text-size-adjust: 100%;
+            scroll-snap-type: y proximity;
+        }
+
+        body {
+            font-family: 'DM Sans', -apple-system, sans-serif;
+            background: var(--charcoal);
+            color: var(--cream);
+            overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* ========== GRAIN OVERLAY ========== */
+        body::after {
+            content: '';
+            position: fixed;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            pointer-events: none;
+            z-index: 9999;
+            opacity: 0.035;
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
+            background-repeat: repeat;
+            background-size: 256px 256px;
+        }
+
+        /* ========== TYPOGRAPHY ========== */
+        .clash { font-family: 'Clash Display', 'DM Sans', sans-serif; }
+
+        h1, h2, h3 { font-family: 'Clash Display', sans-serif; }
+
+        /* ========== UTILITY ========== */
+        .section {
+            scroll-snap-align: start;
+            position: relative;
+        }
+
+        /* ========== SCROLL ANIMATIONS ========== */
+        .reveal {
+            opacity: 0;
+            transform: translateY(40px);
+            transition: opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1),
+                        transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .reveal.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        .reveal-scale {
+            opacity: 0;
+            transform: scale(0.92);
+            transition: opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1),
+                        transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .reveal-scale.visible {
+            opacity: 1;
+            transform: scale(1);
+        }
+        .reveal-left {
+            opacity: 0;
+            transform: translateX(-60px);
+            transition: opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1),
+                        transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .reveal-left.visible {
+            opacity: 1;
+            transform: translateX(0);
+        }
+
+        .stagger-1 { transition-delay: 0.1s; }
+        .stagger-2 { transition-delay: 0.2s; }
+        .stagger-3 { transition-delay: 0.3s; }
+        .stagger-4 { transition-delay: 0.4s; }
+        .stagger-5 { transition-delay: 0.5s; }
+        .stagger-6 { transition-delay: 0.6s; }
+        .stagger-7 { transition-delay: 0.7s; }
+
+        /* ========== HERO ========== */
+        .hero {
+            height: 100vh;
+            height: 100svh;
+            position: relative;
+            display: flex;
+            align-items: flex-end;
+            justify-content: center;
+            overflow: hidden;
+        }
+
+        .hero-bg {
+            position: absolute;
+            inset: 0;
+            background: url('./photos/fisher-04.jpg') center center / cover no-repeat;
+            transform: scale(1.05);
+            transition: transform 0.3s ease-out;
+        }
+
+        .hero-overlay {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(
+                to bottom,
+                rgba(0,0,0,0) 0%,
+                rgba(0,0,0,0.1) 40%,
+                rgba(0,0,0,0.7) 80%,
+                rgba(0,0,0,0.9) 100%
+            );
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            text-align: center;
+            padding: 0 24px 60px;
+            max-width: 800px;
+        }
+
+        .hero-title {
+            font-size: clamp(3.2rem, 12vw, 8rem);
+            font-weight: 700;
+            line-height: 0.9;
+            letter-spacing: -0.03em;
+            text-transform: uppercase;
+            color: var(--cream);
+            text-shadow: 0 4px 60px rgba(0,0,0,0.5);
+        }
+
+        .hero-title .the {
+            display: block;
+            font-size: 0.35em;
+            letter-spacing: 0.3em;
+            font-weight: 500;
+            color: var(--gold);
+            margin-bottom: 8px;
+        }
+
+        .hero-subtitle {
+            font-family: 'DM Sans', sans-serif;
+            font-style: italic;
+            font-size: clamp(1rem, 3vw, 1.4rem);
+            color: var(--gold);
+            margin-top: 16px;
+            font-weight: 400;
+            opacity: 0.9;
+        }
+
+        .scroll-indicator {
+            position: absolute;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 3;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 8px;
+            animation: float 2s ease-in-out infinite;
+        }
+
+        .scroll-indicator span {
+            font-size: 0.65rem;
+            letter-spacing: 0.2em;
+            text-transform: uppercase;
+            color: rgba(255,248,237,0.5);
+        }
+
+        .scroll-line {
+            width: 1px;
+            height: 40px;
+            background: linear-gradient(to bottom, var(--gold), transparent);
+            animation: scrollPulse 2s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateX(-50%) translateY(0); }
+            50% { transform: translateX(-50%) translateY(-8px); }
+        }
+
+        @keyframes scrollPulse {
+            0%, 100% { opacity: 0.3; transform: scaleY(0.5); }
+            50% { opacity: 1; transform: scaleY(1); }
+        }
+
+        /* ========== STATS BAR ========== */
+        .stats {
+            background: var(--deep);
+            padding: 48px 24px;
+            border-top: 1px solid rgba(212,168,83,0.15);
+            border-bottom: 1px solid rgba(212,168,83,0.15);
+        }
+
+        .stats-inner {
+            display: flex;
+            justify-content: space-around;
+            align-items: center;
+            max-width: 1000px;
+            margin: 0 auto;
+            gap: 24px;
+            overflow-x: auto;
+            -webkit-overflow-scrolling: touch;
+            scrollbar-width: none;
+            -ms-overflow-style: none;
+            padding: 0 12px;
+        }
+        .stats-inner::-webkit-scrollbar { display: none; }
+
+        .stat {
+            text-align: center;
+            flex-shrink: 0;
+            min-width: 140px;
+        }
+
+        .stat-number {
+            font-family: 'Clash Display', sans-serif;
+            font-size: clamp(2rem, 6vw, 3.2rem);
+            font-weight: 700;
+            color: var(--gold);
+            line-height: 1;
+        }
+
+        .stat-label {
+            font-size: 0.75rem;
+            letter-spacing: 0.15em;
+            text-transform: uppercase;
+            color: rgba(255,248,237,0.5);
+            margin-top: 8px;
+        }
+
+        /* ========== THE FEED ========== */
+        .feed {
+            background: var(--cream);
+            color: var(--charcoal);
+            padding: 80px 24px;
+        }
+
+        .section-title {
+            font-size: clamp(2.4rem, 8vw, 5rem);
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: -0.02em;
+            text-align: center;
+            margin-bottom: 12px;
+            line-height: 1;
+        }
+
+        .section-subtitle {
+            text-align: center;
+            font-size: 0.85rem;
+            letter-spacing: 0.15em;
+            text-transform: uppercase;
+            color: rgba(26,26,26,0.4);
+            margin-bottom: 48px;
+        }
+
+        .feed .section-title { color: var(--charcoal); }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 12px;
+            max-width: 1100px;
+            margin: 0 auto;
+        }
+
+        @media (min-width: 768px) {
+            .grid { grid-template-columns: repeat(3, 1fr); gap: 16px; }
+        }
+
+        .grid-item {
+            position: relative;
+            border-radius: 12px;
+            overflow: hidden;
+            aspect-ratio: 4/5;
+            cursor: pointer;
+        }
+
+        .grid-item:first-child {
+            grid-column: span 2;
+            aspect-ratio: 16/10;
+        }
+
+        @media (min-width: 768px) {
+            .grid-item:first-child {
+                grid-column: span 2;
+                grid-row: span 2;
+                aspect-ratio: auto;
+            }
+        }
+
+        .grid-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .grid-item:hover img,
+        .grid-item:active img {
+            transform: scale(1.05);
+        }
+
+        .grid-caption {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(to top, rgba(0,0,0,0.75) 0%, transparent 50%);
+            display: flex;
+            align-items: flex-end;
+            padding: 16px;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .grid-item:hover .grid-caption,
+        .grid-item:active .grid-caption {
+            opacity: 1;
+        }
+
+        /* Always show captions on mobile */
+        @media (max-width: 767px) {
+            .grid-caption {
+                opacity: 1;
+                background: linear-gradient(to top, rgba(0,0,0,0.65) 0%, transparent 40%);
+            }
+        }
+
+        .grid-caption p {
+            font-family: 'Clash Display', sans-serif;
+            font-weight: 600;
+            font-size: clamp(0.8rem, 2.5vw, 1rem);
+            color: white;
+            text-transform: uppercase;
+            letter-spacing: 0.02em;
+            line-height: 1.2;
+        }
+
+        /* ========== VIDEO SECTION ========== */
+        .videos {
+            background: var(--deep);
+            padding: 80px 24px;
+        }
+
+        .videos .section-title { color: var(--cream); }
+        .videos .section-subtitle { color: rgba(255,248,237,0.4); }
+
+        .video-scroll {
+            display: flex;
+            gap: 16px;
+            overflow-x: auto;
+            -webkit-overflow-scrolling: touch;
+            scrollbar-width: none;
+            padding: 0 24px 24px;
+            scroll-snap-type: x mandatory;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        .video-scroll::-webkit-scrollbar { display: none; }
+
+        .video-card {
+            flex-shrink: 0;
+            width: 220px;
+            aspect-ratio: 9/16;
+            border-radius: 16px;
+            overflow: hidden;
+            position: relative;
+            scroll-snap-align: center;
+            background: var(--warm-gray);
+        }
+
+        @media (min-width: 768px) {
+            .video-card { width: 260px; }
+        }
+
+        .video-card video {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .video-card::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            border: 1px solid rgba(212,168,83,0.15);
+            border-radius: 16px;
+            pointer-events: none;
+        }
+
+        /* ========== THE STAFF ========== */
+        .staff {
+            background: var(--cream);
+            color: var(--charcoal);
+            padding: 80px 24px;
+        }
+
+        .staff .section-title { color: var(--charcoal); }
+
+        .staff-content {
+            max-width: 700px;
+            margin: 0 auto;
+            text-align: center;
+        }
+
+        .staff-blurb {
+            font-size: clamp(1.1rem, 3vw, 1.35rem);
+            line-height: 1.7;
+            color: rgba(26,26,26,0.8);
+            margin-top: 32px;
+        }
+
+        .staff-blurb em {
+            color: var(--coral);
+            font-style: normal;
+            font-weight: 700;
+        }
+
+        .staff-photo {
+            width: 100%;
+            max-width: 500px;
+            margin: 40px auto 0;
+            border-radius: 16px;
+            overflow: hidden;
+            aspect-ratio: 4/3;
+            background: rgba(26,26,26,0.05);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .staff-photo img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        /* ========== TERRITORY ========== */
+        .territory {
+            background: var(--charcoal);
+            padding: 80px 24px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .territory .section-title { color: var(--cream); }
+
+        .territory-text {
+            max-width: 650px;
+            margin: 0 auto 48px;
+            text-align: center;
+            font-size: clamp(1rem, 2.5vw, 1.2rem);
+            line-height: 1.8;
+            color: rgba(255,248,237,0.7);
+        }
+
+        .territory-photos {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        @media (min-width: 768px) {
+            .territory-photos { grid-template-columns: 1fr 1fr 1fr; gap: 16px; }
+        }
+
+        .territory-photo {
+            border-radius: 12px;
+            overflow: hidden;
+            aspect-ratio: 1;
+        }
+
+        .territory-photo img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .territory-photo:hover img { transform: scale(1.05); }
+
+        .territory-photo:first-child {
+            grid-column: span 2;
+            aspect-ratio: 2/1;
+        }
+
+        /* ========== CHEESE TAX ========== */
+        .cheese-tax {
+            background: var(--gold);
+            color: var(--charcoal);
+            padding: 60px 24px;
+            text-align: center;
+        }
+
+        .cheese-tax-inner {
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .cheese-tax img {
+            width: 100%;
+            max-width: 360px;
+            border-radius: 12px;
+            margin-bottom: 24px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+        }
+
+        .cheese-tax h2 {
+            font-size: clamp(1.8rem, 5vw, 2.8rem);
+            font-weight: 700;
+            text-transform: uppercase;
+            margin-bottom: 12px;
+        }
+
+        .cheese-tax p {
+            font-size: 1.1rem;
+            line-height: 1.6;
+            opacity: 0.85;
+        }
+
+        /* ========== FOOTER ========== */
+        .footer {
+            background: var(--deep);
+            padding: 80px 24px 48px;
+            text-align: center;
+            position: relative;
+        }
+
+        .footer-cta {
+            font-size: clamp(1.6rem, 5vw, 3rem);
+            font-weight: 700;
+            text-transform: uppercase;
+            color: var(--cream);
+            margin-bottom: 32px;
+        }
+
+        .footer-ig {
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            padding: 16px 40px;
+            background: var(--gold);
+            color: var(--charcoal);
+            text-decoration: none;
+            border-radius: 100px;
+            font-family: 'Clash Display', sans-serif;
+            font-weight: 600;
+            font-size: 1.1rem;
+            letter-spacing: 0.02em;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .footer-ig:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 12px 40px rgba(212,168,83,0.3);
+        }
+
+        .footer-ig svg {
+            width: 24px;
+            height: 24px;
+        }
+
+        .footer-email {
+            display: block;
+            margin-top: 24px;
+            color: rgba(255,248,237,0.4);
+            font-size: 0.9rem;
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        .footer-email:hover { color: var(--gold); }
+
+        .footer-signoff {
+            margin-top: 48px;
+            font-style: italic;
+            color: rgba(255,248,237,0.25);
+            font-size: 0.85rem;
+        }
+
+        .footer-paw {
+            margin-top: 32px;
+            opacity: 0.1;
+        }
+
+        .footer-paw svg {
+            width: 40px;
+            height: 40px;
+        }
+
+        /* ========== MARQUEE ========== */
+        .marquee-wrap {
+            overflow: hidden;
+            background: var(--coral);
+            padding: 14px 0;
+            white-space: nowrap;
+        }
+
+        .marquee {
+            display: inline-flex;
+            animation: marquee 20s linear infinite;
+        }
+
+        .marquee span {
+            font-family: 'Clash Display', sans-serif;
+            font-weight: 700;
+            font-size: 0.85rem;
+            letter-spacing: 0.15em;
+            text-transform: uppercase;
+            color: var(--cream);
+            padding: 0 32px;
+        }
+
+        @keyframes marquee {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(-50%); }
+        }
+
+        /* ========== LOADING ========== */
+        .img-lazy {
+            opacity: 0;
+            transition: opacity 0.6s ease;
+        }
+
+        .img-lazy.loaded {
+            opacity: 1;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ==================== HERO ==================== -->
+    <section class="hero section">
+        <div class="hero-bg" id="heroBg"></div>
+        <div class="hero-overlay"></div>
+        <div class="hero-content">
+            <h1 class="hero-title clash">
+                <span class="the">The One & Only</span>
+                FISHER<br>THE DOOD
+            </h1>
+            <p class="hero-subtitle">main character energy since day one</p>
+        </div>
+        <div class="scroll-indicator">
+            <span>Scroll</span>
+            <div class="scroll-line"></div>
+        </div>
+    </section>
+
+    <!-- ==================== MARQUEE ==================== -->
+    <div class="marquee-wrap">
+        <div class="marquee">
+            <span>Sock Thief</span>
+            <span>&bull;</span>
+            <span>Lake Swimmer</span>
+            <span>&bull;</span>
+            <span>Snow Zoomie Specialist</span>
+            <span>&bull;</span>
+            <span>Professional Good Boy</span>
+            <span>&bull;</span>
+            <span>Kelowna's Finest</span>
+            <span>&bull;</span>
+            <span>Chaos Coordinator</span>
+            <span>&bull;</span>
+            <span>Belly Rub Connoisseur</span>
+            <span>&bull;</span>
+            <span>Main Character</span>
+            <span>&bull;</span>
+            <span>Sock Thief</span>
+            <span>&bull;</span>
+            <span>Lake Swimmer</span>
+            <span>&bull;</span>
+            <span>Snow Zoomie Specialist</span>
+            <span>&bull;</span>
+            <span>Professional Good Boy</span>
+            <span>&bull;</span>
+            <span>Kelowna's Finest</span>
+            <span>&bull;</span>
+            <span>Chaos Coordinator</span>
+            <span>&bull;</span>
+            <span>Belly Rub Connoisseur</span>
+            <span>&bull;</span>
+            <span>Main Character</span>
+            <span>&bull;</span>
+        </div>
+    </div>
+
+    <!-- ==================== STATS ==================== -->
+    <section class="stats section">
+        <div class="stats-inner">
+            <div class="stat reveal stagger-1">
+                <div class="stat-number clash" data-target="847">0</div>
+                <div class="stat-label">Socks Stolen</div>
+            </div>
+            <div class="stat reveal stagger-2">
+                <div class="stat-number clash">&infin;</div>
+                <div class="stat-label">Lake Swims</div>
+            </div>
+            <div class="stat reveal stagger-3">
+                <div class="stat-number clash" data-target="100" data-suffix="%">0</div>
+                <div class="stat-label">That Dood</div>
+            </div>
+            <div class="stat reveal stagger-4">
+                <div class="stat-number clash">1</div>
+                <div class="stat-label">Very Good Boy</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== THE FEED ==================== -->
+    <section class="feed section">
+        <h2 class="section-title clash reveal">THE FEED</h2>
+        <p class="section-subtitle reveal stagger-1">curated by the dood himself</p>
+        <div class="grid">
+            <div class="grid-item reveal-scale stagger-1">
+                <img src="./photos/fisher-04.jpg" alt="Fisher in the snow with frosty trees" loading="lazy" class="img-lazy">
+                <div class="grid-caption"><p>peak main character energy</p></div>
+            </div>
+            <div class="grid-item reveal-scale stagger-2">
+                <img src="./photos/fisher-05.jpg" alt="Fisher at the office" loading="lazy" class="img-lazy">
+                <div class="grid-caption"><p>doing my taxes (i write everything off)</p></div>
+            </div>
+            <div class="grid-item reveal-scale stagger-3">
+                <img src="./photos/fisher-06.jpg" alt="Fisher peeking over snow" loading="lazy" class="img-lazy">
+                <div class="grid-caption"><p>the audacity of this dood</p></div>
+            </div>
+            <div class="grid-item reveal-scale stagger-4">
+                <img src="./photos/fisher-03.jpg" alt="Fisher sleeping on bed" loading="lazy" class="img-lazy">
+                <div class="grid-caption"><p>beauty sleep is non-negotiable</p></div>
+            </div>
+            <div class="grid-item reveal-scale stagger-5">
+                <img src="./photos/fisher-02.jpg" alt="Fisher climbing deep snow" loading="lazy" class="img-lazy">
+                <div class="grid-caption"><p>POV: i heard "walk"</p></div>
+            </div>
+            <div class="grid-item reveal-scale stagger-6">
+                <img src="./photos/fisher-01.jpg" alt="Fisher on snowy mountain summit" loading="lazy" class="img-lazy">
+                <div class="grid-caption"><p>summit dood. my mountain now.</p></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== VIDEOS ==================== -->
+    <section class="videos section">
+        <h2 class="section-title clash reveal">CAUGHT ON CAMERA</h2>
+        <p class="section-subtitle reveal stagger-1">evidence of chaos</p>
+        <div class="video-scroll">
+            <div class="video-card reveal-scale stagger-1">
+                <video src="./photos/video-01.mp4" autoplay muted loop playsinline loading="lazy"></video>
+            </div>
+            <div class="video-card reveal-scale stagger-2">
+                <video src="./photos/video-02.mp4" autoplay muted loop playsinline loading="lazy"></video>
+            </div>
+            <div class="video-card reveal-scale stagger-3">
+                <video src="./photos/video-03.mp4" autoplay muted loop playsinline loading="lazy"></video>
+            </div>
+            <div class="video-card reveal-scale stagger-4">
+                <video src="./photos/video-04.mp4" autoplay muted loop playsinline loading="lazy"></video>
+            </div>
+            <div class="video-card reveal-scale stagger-5">
+                <video src="./photos/video-05.mp4" autoplay muted loop playsinline loading="lazy"></video>
+            </div>
+            <div class="video-card reveal-scale stagger-6">
+                <video src="./photos/video-06.mp4" autoplay muted loop playsinline loading="lazy"></video>
+            </div>
+            <div class="video-card reveal-scale stagger-7">
+                <video src="./photos/video-07.mp4" autoplay muted loop playsinline loading="lazy"></video>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== THE STAFF ==================== -->
+    <section class="staff section">
+        <h2 class="section-title clash reveal">THE STAFF</h2>
+        <div class="staff-content">
+            <p class="staff-blurb reveal stagger-1">
+                They think they're in charge. <em>They are not.</em><br><br>
+                The tall one (<em>Seb</em>) drives me to trails, lets me ride shotgun in the Sierra, and occasionally shares his snacks. He thinks he's the alpha. Cute.<br><br>
+                The fun one (<em>Jordie</em>) gives the best belly rubs in the entire Okanagan Valley. Scientific fact. Peer-reviewed by me.<br><br>
+                I keep them around. They're useful.
+            </p>
+            <div class="staff-photo reveal-scale stagger-2">
+                <!-- DROP YOUR BEST FAMILY PHOTO HERE as photos/family.jpg -->
+                <img src="./photos/fisher-01.jpg" alt="The whole crew on the mountain" loading="lazy" class="img-lazy">
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== CHEESE TAX ==================== -->
+    <section class="cheese-tax section">
+        <div class="cheese-tax-inner reveal-scale">
+            <img src="./photos/fisher-07.jpg" alt="Fisher's Cheese Tax Notice" loading="lazy" class="img-lazy">
+            <h2 class="clash">CHEESE TAX IN EFFECT</h2>
+            <p>All cheese consumption within 10 feet of my snoot is subject to a 100% snoot tax. Non-compliance will result in prolonged sad staring and possible snoot-booping. Do not resist.</p>
+        </div>
+    </section>
+
+    <!-- ==================== TERRITORY ==================== -->
+    <section class="territory section">
+        <h2 class="section-title clash reveal">MY TERRITORY</h2>
+        <p class="territory-text reveal stagger-1">
+            Based in Kelowna, BC. Yes, it's as good as it looks.<br>
+            Yes, I swim in that lake. Yes, I'm living your dream life.<br>
+            Wine country. Lake life. Mountain trails. And one very good dood.
+        </p>
+        <div class="territory-photos">
+            <div class="territory-photo reveal-scale stagger-2">
+                <img src="./photos/fisher-01.jpg" alt="Summit adventures" loading="lazy" class="img-lazy">
+            </div>
+            <div class="territory-photo reveal-scale stagger-3">
+                <img src="./photos/fisher-02.jpg" alt="Deep powder days" loading="lazy" class="img-lazy">
+            </div>
+            <div class="territory-photo reveal-scale stagger-4">
+                <img src="./photos/fisher-06.jpg" alt="Snow patrol" loading="lazy" class="img-lazy">
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== FOOTER ==================== -->
+    <footer class="footer section">
+        <h2 class="footer-cta clash reveal">FOLLOW THE DOOD</h2>
+        <a href="https://instagram.com/fisherthedood" target="_blank" rel="noopener" class="footer-ig reveal stagger-1">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/></svg>
+            @fisherthedood
+        </a>
+        <a href="mailto:fisherthedood@gmail.com" class="footer-email reveal stagger-2">fisherthedood@gmail.com</a>
+        <p class="footer-signoff reveal stagger-3">No DMs. My paws are too big for keyboards.</p>
+        <div class="footer-paw reveal stagger-4">
+            <svg viewBox="0 0 48 48" fill="currentColor">
+                <ellipse cx="14" cy="10" rx="5" ry="6.5" transform="rotate(-15 14 10)"/>
+                <ellipse cx="24" cy="7" rx="4.5" ry="6"/>
+                <ellipse cx="34" cy="10" rx="5" ry="6.5" transform="rotate(15 34 10)"/>
+                <ellipse cx="9" cy="22" rx="4.5" ry="6" transform="rotate(-25 9 22)"/>
+                <ellipse cx="39" cy="22" rx="4.5" ry="6" transform="rotate(25 39 22)"/>
+                <path d="M24 20c-7 0-13 4-13 10s4 12 13 12 13-6 13-12-6-10-13-10z"/>
+            </svg>
+        </div>
+    </footer>
+
+    <script>
+        // ==================== INTERSECTION OBSERVER ====================
+        const observerOptions = {
+            threshold: 0.15,
+            rootMargin: '0px 0px -40px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.reveal, .reveal-scale, .reveal-left').forEach(el => {
+            observer.observe(el);
+        });
+
+        // ==================== IMAGE LAZY LOAD FADE ====================
+        document.querySelectorAll('.img-lazy').forEach(img => {
+            if (img.complete) {
+                img.classList.add('loaded');
+            } else {
+                img.addEventListener('load', () => img.classList.add('loaded'));
+            }
+        });
+
+        // ==================== COUNT-UP ANIMATION ====================
+        const countObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    const el = entry.target;
+                    const target = parseInt(el.dataset.target);
+                    const suffix = el.dataset.suffix || '';
+                    if (!target) return;
+
+                    let current = 0;
+                    const increment = target / 60;
+                    const timer = setInterval(() => {
+                        current += increment;
+                        if (current >= target) {
+                            current = target;
+                            clearInterval(timer);
+                        }
+                        el.textContent = Math.floor(current) + suffix;
+                    }, 16);
+
+                    countObserver.unobserve(el);
+                }
+            });
+        }, { threshold: 0.5 });
+
+        document.querySelectorAll('[data-target]').forEach(el => {
+            countObserver.observe(el);
+        });
+
+        // ==================== PARALLAX HERO ====================
+        const heroBg = document.getElementById('heroBg');
+        let ticking = false;
+
+        window.addEventListener('scroll', () => {
+            if (!ticking) {
+                requestAnimationFrame(() => {
+                    const scrolled = window.pageYOffset;
+                    if (scrolled < window.innerHeight) {
+                        heroBg.style.transform = `scale(1.05) translateY(${scrolled * 0.3}px)`;
+                    }
+                    ticking = false;
+                });
+                ticking = true;
+            }
+        }, { passive: true });
+
+        // ==================== VIDEO AUTOPLAY ON VISIBLE ====================
+        const videoObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                const video = entry.target.querySelector('video');
+                if (!video) return;
+                if (entry.isIntersecting) {
+                    video.play().catch(() => {});
+                } else {
+                    video.pause();
+                }
+            });
+        }, { threshold: 0.3 });
+
+        document.querySelectorAll('.video-card').forEach(card => {
+            videoObserver.observe(card);
+            // Pause initially to save bandwidth
+            const v = card.querySelector('video');
+            if (v) v.pause();
+        });
+    </script>
+</body>
+</html>
