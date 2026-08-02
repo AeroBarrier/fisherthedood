@@ -160,7 +160,7 @@
             position: relative;
             z-index: 2;
             text-align: center;
-            padding: 0 24px 60px;
+            padding: 0 24px 112px;
             max-width: 800px;
         }
 
@@ -191,6 +191,34 @@
             margin-top: 16px;
             font-weight: 400;
             opacity: 0.9;
+        }
+
+        .hero-shop {
+            display: inline-block;
+            margin-top: 28px;
+            padding: 14px 34px;
+            border: 1.5px solid var(--gold);
+            border-radius: 100px;
+            color: var(--gold);
+            font-family: 'DM Sans', sans-serif;
+            font-size: 13px;
+            font-weight: 700;
+            letter-spacing: 2.4px;
+            text-decoration: none;
+            background: rgba(26, 26, 26, 0.35);
+            backdrop-filter: blur(6px);
+            transition: background 0.3s ease, color 0.3s ease, transform 0.3s ease;
+        }
+
+        .hero-shop:hover {
+            background: var(--gold);
+            color: var(--charcoal);
+            transform: translateY(-2px);
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .hero-shop { transition: none; }
+            .hero-shop:hover { transform: none; }
         }
 
         .scroll-indicator {
@@ -879,7 +907,7 @@
 <body>
 
     <!-- ==================== HERO ==================== -->
-    <section class="hero section">
+    <section class="hero section" id="top">
         <div class="hero-bg" id="heroBg"></div>
         <div class="hero-overlay"></div>
         <div class="hero-content">
@@ -888,6 +916,7 @@
                 FISHER<br>THE DOOD
             </h1>
             <p class="hero-subtitle">main character energy since day one</p>
+            <a href="#merch" class="hero-shop">SHOP THE DROP</a>
         </div>
         <div class="scroll-indicator">
             <span>Scroll</span>
@@ -934,7 +963,7 @@
     </div>
 
     <!-- ==================== STATS ==================== -->
-    <section class="stats section">
+    <section class="stats section" id="stats">
         <div class="stats-inner">
             <div class="stat reveal stagger-1">
                 <div class="stat-number clash" data-target="847">0</div>
@@ -956,7 +985,7 @@
     </section>
 
     <!-- ==================== THE FEED ==================== -->
-    <section class="feed section">
+    <section class="feed section" id="feed">
         <h2 class="section-title clash reveal">THE FEED</h2>
         <p class="section-subtitle reveal stagger-1">curated by the dood himself</p>
         <div class="grid">
@@ -996,7 +1025,7 @@
         <div class="merch-grid">
 
             <!-- Card 1: Cheese Tax -->
-            <div class="merch-card reveal-scale stagger-1">
+            <div id="cheese-tax-tee" class="merch-card reveal-scale stagger-1">
                 <div class="merch-card-badge">FAN FAV</div>
                 <div class="merch-preview" style="background: linear-gradient(145deg, #3a2e1e, #2a2218);">
                     <div class="merch-preview-text" style="font-size: clamp(18px, 4vw, 26px); color: var(--gold);">CHEESE<br>TAX</div>
@@ -1012,7 +1041,7 @@
             </div>
 
             <!-- Card 2: Main Character -->
-            <div class="merch-card reveal-scale stagger-2">
+            <div id="main-character-hoodie" class="merch-card reveal-scale stagger-2">
                 <div class="merch-preview" style="background: linear-gradient(145deg, #1a1e2e, #141828);">
                     <div class="merch-preview-text" style="font-size: clamp(14px, 3.5vw, 20px); color: var(--cream); line-height: 1.2;">MAIN<br>CHARACTER<br>ENERGY</div>
                 </div>
@@ -1027,7 +1056,7 @@
             </div>
 
             <!-- Card 3: That Dood -->
-            <div class="merch-card reveal-scale stagger-3">
+            <div id="that-dood-sticker-sheet" class="merch-card reveal-scale stagger-3">
                 <div class="merch-preview" style="background: linear-gradient(145deg, #F5F0E5, #EDE8DB); position: relative;">
                     <div style="position: absolute; width: 80px; height: 80px; border-radius: 50%; background: var(--gold); opacity: 0.2; top: 50%; left: 50%; transform: translate(-50%,-50%);"></div>
                     <div class="merch-preview-text" style="font-size: clamp(14px, 3.5vw, 20px); color: var(--charcoal);">100%<br>THAT DOOD</div>
@@ -1043,7 +1072,7 @@
             </div>
 
             <!-- Card 4: Sock Thief -->
-            <div class="merch-card reveal-scale stagger-4">
+            <div id="sock-thief-mug" class="merch-card reveal-scale stagger-4">
                 <div class="merch-preview" style="background: linear-gradient(145deg, #2e2418, #241e14);">
                     <div class="merch-preview-text" style="font-size: clamp(12px, 3vw, 16px); color: var(--coral); letter-spacing: 1px;">PROFESSIONAL<br>SOCK THIEF</div>
                 </div>
@@ -1058,7 +1087,7 @@
             </div>
 
             <!-- Card 5: The Dood -->
-            <div class="merch-card reveal-scale stagger-5">
+            <div id="the-dood-dad-hat" class="merch-card reveal-scale stagger-5">
                 <div class="merch-preview" style="background: linear-gradient(145deg, #1a2e1e, #142418);">
                     <div class="merch-preview-text" style="font-size: clamp(22px, 5vw, 32px); color: var(--gold);">THE<br>DOOD</div>
                 </div>
@@ -1073,7 +1102,7 @@
             </div>
 
             <!-- Card 6: My Territory -->
-            <div class="merch-card reveal-scale stagger-6">
+            <div id="my-territory-tee" class="merch-card reveal-scale stagger-6">
                 <div class="merch-card-badge">LOCAL FLEX</div>
                 <div class="merch-preview" style="background: linear-gradient(145deg, #1a2030, #141a28); position: relative;">
                     <!-- Mountain silhouette SVG -->
@@ -1113,7 +1142,7 @@
     </section>
 
     <!-- ==================== VIDEOS ==================== -->
-    <section class="videos section">
+    <section class="videos section" id="videos">
         <h2 class="section-title clash reveal">CAUGHT ON CAMERA</h2>
         <p class="section-subtitle reveal stagger-1">evidence of chaos</p>
         <div class="video-scroll">
@@ -1142,7 +1171,7 @@
     </section>
 
     <!-- ==================== THE STAFF ==================== -->
-    <section class="staff section">
+    <section class="staff section" id="staff">
         <h2 class="section-title clash reveal">THE STAFF</h2>
         <div class="staff-content">
             <p class="staff-blurb reveal stagger-1">
@@ -1159,7 +1188,7 @@
     </section>
 
     <!-- ==================== CHEESE TAX ==================== -->
-    <section class="cheese-tax section">
+    <section class="cheese-tax section" id="cheese-tax">
         <div class="cheese-tax-inner reveal-scale">
             <img src="./photos/fisher-07.jpg" alt="Fisher's Cheese Tax Notice" loading="lazy" class="img-lazy">
             <h2 class="clash">CHEESE TAX IN EFFECT</h2>
@@ -1168,7 +1197,7 @@
     </section>
 
     <!-- ==================== TERRITORY ==================== -->
-    <section class="territory section">
+    <section class="territory section" id="territory">
         <h2 class="section-title clash reveal">MY TERRITORY</h2>
         <p class="territory-text reveal stagger-1">
             Based in Kelowna, BC. Yes, it's as good as it looks.<br>
