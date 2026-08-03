@@ -593,6 +593,24 @@
             margin-bottom: 10px;
         }
 
+        .merch-preview-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+
+        .merch-from {
+            font-family: 'DM Sans', sans-serif;
+            font-size: 0.45em;
+            font-weight: 500;
+            letter-spacing: 0.06em;
+            text-transform: uppercase;
+            color: rgba(255, 248, 237, 0.45);
+            margin-right: 5px;
+            vertical-align: 0.4em;
+        }
+
         .merch-cur {
             font-family: 'DM Sans', sans-serif;
             font-size: 0.5em;
@@ -1037,8 +1055,8 @@
             <!-- Card 1: Cheese Tax -->
             <div id="cheese-tax-tee" class="merch-card reveal-scale stagger-1">
                 <div class="merch-card-badge">FAN FAV</div>
-                <div class="merch-preview" style="background: linear-gradient(145deg, #3a2e1e, #2a2218);">
-                    <div class="merch-preview-text" style="font-size: clamp(18px, 4vw, 26px); color: var(--gold);">CHEESE<br>TAX</div>
+                <div class="merch-preview merch-preview-img" style="background: linear-gradient(145deg, #3a2e1e, #2a2218);">
+                    <img src="./photos/card-cheese-tax.jpg" alt="Cheese Tax Department of Revenue tee design" loading="lazy">
                 </div>
                 <div class="merch-info">
                     <div class="merch-name">Cheese Tax</div>
@@ -1073,9 +1091,9 @@
                 </div>
                 <div class="merch-info">
                     <div class="merch-name">Sock Thief</div>
-                    <div class="merch-type">Ceramic mug, 11oz and 15oz</div>
+                    <div class="merch-type">Ceramic mug &middot; 11oz $20, 15oz $24</div>
                     <div class="merch-bottom">
-                        <span class="merch-price">$20<span class="merch-cur">USD</span></span>
+                        <span class="merch-price"><span class="merch-from">from</span>$20<span class="merch-cur">USD</span></span>
                         <a href="https://shop.fisherthedood.com/products/sock-thief-mug?utm_source=fisherthedood.com&amp;utm_medium=site&amp;utm_campaign=merch-drop&amp;utm_content=sock-thief-mug" class="merch-shop" target="_blank" rel="noopener">SHOP</a>
                     </div>
                 </div>
